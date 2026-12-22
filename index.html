@@ -4,175 +4,103 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>RAJ MUSIC | Virtual Instruments Studio</title>
+<title>RAJ MUSIC 3.0 | Complete Music Studio</title>
 
 <style>
-* { box-sizing:border-box; margin:0; padding:0; }
-
-body {
-  font-family:Arial,sans-serif;
-  background:#0b1020;
-  color:white;
+*{box-sizing:border-box}
+body{
+ margin:0;background:#080e1b;color:#f5f7ff;
+ font-family:Arial,sans-serif
 }
-
-header {
-  padding:22px 7%;
-  background:#111a30;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  flex-wrap:wrap;
-  gap:15px;
+header{
+ background:#111d32;padding:18px 5%;
+ display:flex;justify-content:space-between;
+ align-items:center;flex-wrap:wrap;gap:15px
 }
-
-.logo { font-size:26px; font-weight:bold; color:#54d6ff; }
-
-nav a {
-  color:white;
-  text-decoration:none;
-  margin:8px;
-  font-size:14px;
+.logo{font-size:25px;font-weight:bold;color:#52d9ff}
+nav a{color:#fff;text-decoration:none;margin:8px;font-size:14px}
+.hero{
+ text-align:center;padding:48px 15px;
+ background:linear-gradient(130deg,#12284a,#263c70)
 }
-
-.hero {
-  padding:65px 8%;
-  text-align:center;
-  background:linear-gradient(135deg,#121d3c,#253d70);
+.hero h1{font-size:38px;margin:5px}
+.hero p{color:#d3def5}
+section{padding:30px 5%;scroll-margin-top:20px}
+h2{color:#52d9ff;margin-top:0}
+.panel{
+ background:#121e34;border:1px solid #293e60;
+ border-radius:13px;padding:20px;margin-bottom:20px
 }
-
-.hero h1 { font-size:42px; margin-bottom:15px; }
-.hero p { color:#d1d9ee; line-height:1.7; }
-
-section { padding:45px 7%; }
-
-h2 { margin-bottom:20px; color:#54d6ff; }
-
-.instruments {
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(145px,1fr));
-  gap:15px;
+button,select,input{font:inherit}
+button{
+ border:0;border-radius:7px;padding:10px 14px;
+ background:#147eaa;color:white;cursor:pointer
 }
-
-.instrument {
-  background:#17233e;
-  padding:22px 12px;
-  border:1px solid #30446c;
-  border-radius:13px;
-  color:white;
-  cursor:pointer;
-  font-size:16px;
+button:hover{background:#20a7d8}
+button:disabled{opacity:.5;cursor:not-allowed}
+button.active{background:#19a66a}
+.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:14px 0}
+select,input[type=number]{
+ background:#202e49;color:white;border:1px solid #405779;
+ padding:9px;border-radius:7px
 }
-
-.instrument:hover,.instrument.active {
-  background:#176b91;
-  border-color:#54d6ff;
+input[type=range]{accent-color:#52d9ff}
+.instrument-grid{
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));
+ gap:12px
 }
-
-.studio {
-  background:#121c32;
-  border:1px solid #344568;
-  padding:25px;
-  border-radius:15px;
+.instrument-grid button{padding:20px 8px;background:#1b2b49}
+.instrument-grid button.active{background:#087da4}
+.keys{
+ display:flex;gap:3px;overflow-x:auto;padding:12px 0 20px;
+ align-items:flex-start
 }
-
-.controls {
-  display:flex;
-  gap:12px;
-  flex-wrap:wrap;
-  margin:18px 0;
-  align-items:center;
+.key{
+ min-width:43px;height:145px;background:#fff;color:#101522;
+ border-radius:0 0 6px 6px;display:flex;
+ align-items:flex-end;justify-content:center;
+ padding-bottom:10px;cursor:pointer;user-select:none
 }
-
-select,button,input {
-  padding:11px;
-  border-radius:7px;
-  border:0;
+.key.black{
+ min-width:29px;height:92px;background:#182033;color:white;
+ margin-left:-16px;margin-right:-16px;z-index:2;
+ border:1px solid #53617a
 }
-
-button {
-  background:#1685b5;
-  color:white;
-  cursor:pointer;
+.key:active{background:#52d9ff;color:#07111d}
+.string-row{
+ display:flex;align-items:center;gap:8px;margin:12px 0;
+ flex-wrap:wrap
 }
-
-button:hover { background:#20a5d8; }
-
-.keys {
-  display:flex;
-  overflow-x:auto;
-  padding:15px 0;
-  gap:3px;
+.string-name{width:42px;color:#52d9ff;font-weight:bold}
+.fret{
+ min-width:38px;background:#293c5d;border:1px solid #50698d;
+ padding:12px 5px
 }
-
-.key {
-  min-width:45px;
-  height:150px;
-  background:#fff;
-  color:#111;
-  border-radius:0 0 6px 6px;
-  display:flex;
-  align-items:flex-end;
-  justify-content:center;
-  padding-bottom:10px;
-  cursor:pointer;
-  user-select:none;
+.fret:active{background:#52d9ff;color:#111}
+.steps{
+ display:grid;grid-template-columns:repeat(16,minmax(28px,1fr));
+ gap:5px;margin:14px 0
 }
-
-.key.black {
-  background:#20283a;
-  color:white;
-  height:95px;
-  min-width:32px;
-  margin-left:-18px;
-  margin-right:-18px;
-  z-index:2;
-  border:1px solid #111;
+.step{
+ padding:12px 0;background:#263750;
+ border:1px solid #3b5274
 }
-
-.key.playing { background:#54d6ff; color:#111; }
-
-.drum-pads {
-  display:grid;
-  grid-template-columns:repeat(2,minmax(100px,1fr));
-  gap:15px;
-  max-width:450px;
+.step.on{background:#19a66a}
+.step.playing{outline:3px solid #52d9ff}
+.track{
+ background:#1b2b45;border-radius:9px;padding:13px;
+ margin:12px 0
 }
-
-.drum {
-  padding:30px 10px;
-  font-size:17px;
-  background:#263c65;
-  border:1px solid #54d6ff;
-}
-
-.about {
-  line-height:1.9;
-  color:#d5dced;
-  max-width:800px;
-}
-
-.founder {
-  background:#17233e;
-  border-left:4px solid #54d6ff;
-  padding:25px;
-  border-radius:10px;
-  max-width:700px;
-  line-height:1.8;
-}
-
-footer {
-  background:#080d19;
-  text-align:center;
-  padding:25px;
-  color:#aab8d0;
-}
-
-small { color:#aab8d0; }
-
-@media(max-width:600px) {
-  .hero h1 { font-size:30px; }
-  header { justify-content:center; }
-  nav { text-align:center; }
+.track-top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.track audio{width:100%;margin-top:10px}
+.meter{color:#a9bad8;font-size:13px}
+.about{max-width:800px;line-height:1.8;color:#d3def5}
+footer{text-align:center;padding:25px;background:#060a12;color:#9aaac3}
+[hidden]{display:none!important}
+@media(max-width:600px){
+ .hero h1{font-size:29px}
+ .steps{gap:2px}
+ .step{padding:9px 0}
 }
 </style>
 </head>
@@ -180,299 +108,544 @@ small { color:#aab8d0; }
 <body>
 
 <header>
-  <div class="logo">🎵 RAJ MUSIC</div>
-  <nav>
-    <a href="#home">Home</a>
-    <a href="#instruments">Instruments</a>
-    <a href="#studio">Studio</a>
-    <a href="#about">About Us</a>
-    <a href="#founder">Founder</a>
-  </nav>
+ <div class="logo">🎵 RAJ MUSIC 3.0</div>
+ <nav>
+  <a href="#instruments">Instruments</a>
+  <a href="#beats">Beat Maker</a>
+  <a href="#recording">Recording</a>
+  <a href="#mixer">Mixer</a>
+  <a href="#about">About</a>
+ </nav>
 </header>
 
-<div class="hero" id="home">
-  <h1>WELCOME TO RAJ MUSIC</h1>
-  <p>Your Virtual Music Instruments Studio</p>
-  <p>Play instruments, explore sounds and create your own music.</p>
+<div class="hero">
+ <h1>YOUR MUSIC. YOUR STUDIO.</h1>
+ <p>Play instruments • Create beats • Record • Mix</p>
+ <p>Welcome to RAJ MUSIC Virtual Studio</p>
 </div>
 
 <section id="instruments">
-  <h2>🎹 Explore Virtual Instruments</h2>
-  <div class="instruments">
-    <button class="instrument active" data-type="piano">🎹 Piano</button>
-    <button class="instrument" data-type="electric">🎹 Electric Piano</button>
-    <button class="instrument" data-type="guitar">🎸 Guitar</button>
-    <button class="instrument" data-type="bass">🎸 Bass</button>
-    <button class="instrument" data-type="violin">🎻 Violin</button>
-    <button class="instrument" data-type="flute">🪈 Flute</button>
-    <button class="instrument" data-type="synth">🎛️ Synthesizer</button>
-    <button class="instrument" data-type="drums">🥁 Drum Machine</button>
+ <h2>🎹 Instrument Studio</h2>
+
+ <div class="panel">
+  <h3>Select your instrument</h3>
+  <div class="instrument-grid">
+   <button class="active" data-instrument="piano">🎹 Piano</button>
+   <button data-instrument="electric">🎹 Electric Piano</button>
+   <button data-instrument="guitar">🎸 Guitar</button>
+   <button data-instrument="bass">🎸 Bass</button>
+   <button data-instrument="violin">🎻 Violin</button>
+   <button data-instrument="flute">🪈 Flute</button>
+   <button data-instrument="synth">🎛 Synthesizer</button>
   </div>
+  <div class="controls">
+   <label>Master volume</label>
+   <input type="range" id="masterVolume" min="0" max="100" value="65">
+   <button id="stopSounds">Stop sounds</button>
+  </div>
+ </div>
+
+ <div class="panel" id="pianoPanel">
+  <h3 id="keyboardTitle">Virtual Piano – Two Octaves</h3>
+  <p class="meter">Click the keys or use A W S E D F T G Y H U J K O L P keys.</p>
+  <div class="keys" id="pianoKeys"></div>
+ </div>
+
+ <div class="panel" id="guitarPanel">
+  <h3>🎸 Six-string virtual guitar</h3>
+  <p class="meter">Select a fret on any string. Fret 0 is the open string.</p>
+  <div id="guitarStrings"></div>
+  <p>Strumming</p>
+  <div class="controls">
+   <button id="strumDown">↓ Down strum</button>
+   <button id="strumUp">↑ Up strum</button>
+  </div>
+ </div>
 </section>
 
-<section id="studio">
-  <h2>🎧 Virtual Music Studio</h2>
-  <div class="studio">
-
-    <h3 id="selectedName">Piano Studio</h3>
-
-    <div class="controls">
-      <label for="volume">Volume</label>
-      <input type="range" id="volume" min="0" max="100" value="65">
-      <button id="stop">Stop All Sounds</button>
-    </div>
-
-    <div id="keyboardArea">
-      <p>Click the piano keys or use your computer keyboard: A W S E D F T G Y H U J</p>
-      <div class="keys" id="keys"></div>
-    </div>
-
-    <div id="drumArea" hidden>
-      <p>Click the pads to play drum sounds.</p>
-      <div class="drum-pads">
-        <button class="drum" data-drum="kick">🥁 Kick</button>
-        <button class="drum" data-drum="snare">🥁 Snare</button>
-        <button class="drum" data-drum="hat">🎵 Hi-Hat</button>
-        <button class="drum" data-drum="open">🎵 Open Hat</button>
-        <button class="drum" data-drum="clap">👏 Clap</button>
-        <button class="drum" data-drum="tom">🥁 Tom</button>
-      </div>
-    </div>
-
-    <p style="margin-top:20px">
-      <small>Note: Click a key to hear its sound. Computer keyboard controls work when the page is focused.</small>
-    </p>
-
+<section id="beats">
+ <h2>🥁 Drum Machine and Beat Maker</h2>
+ <div class="panel">
+  <div class="controls">
+   <label>BPM</label>
+   <input id="bpm" type="number" min="50" max="200" value="110">
+   <button id="playBeat">▶ Play loop</button>
+   <button id="stopBeat">■ Stop loop</button>
+   <button id="clearBeat">Clear pattern</button>
   </div>
+  <p class="meter">Click squares to activate steps. Each row is one drum sound.</p>
+  <div id="sequencer"></div>
+  <div class="controls">
+   <button id="presetRock">Rock pattern</button>
+   <button id="presetHipHop">Hip-hop pattern</button>
+   <button id="presetPop">Pop pattern</button>
+  </div>
+ </div>
+</section>
+
+<section id="recording">
+ <h2>🎙 Recording Studio</h2>
+ <div class="panel">
+  <p>Record your voice or an instrument through your microphone.</p>
+  <div class="controls">
+   <button id="startRecord">● Start recording</button>
+   <button id="stopRecord" disabled>■ Stop recording</button>
+  </div>
+  <p class="meter" id="recordStatus">Ready to record. Microphone permission is required.</p>
+  <div id="tracks"></div>
+ </div>
+</section>
+
+<section id="mixer">
+ <h2>🎚 Project and Mixer</h2>
+ <div class="panel">
+  <p>Adjust each recorded track's playback volume using its own slider.</p>
+  <div class="controls">
+   <button id="saveProject">Save project settings</button>
+   <button id="loadProject">Load project settings</button>
+   <button id="downloadProject">Download project file</button>
+   <input type="file" id="projectFile" accept=".json,application/json" hidden>
+  </div>
+  <p class="meter" id="projectStatus">Project settings are stored locally in your browser.</p>
+ </div>
 </section>
 
 <section id="about">
-  <h2>About RAJ MUSIC</h2>
-  <div class="about">
-    <p>
-      RAJ MUSIC is a creative virtual music platform designed for music
-      lovers, singers, musicians and beginners.
-    </p>
-    <p>
-      Our goal is to make music exploration and creation accessible
-      through technology. We aim to bring different musical instruments
-      and creative tools together in one convenient platform.
-    </p>
-  </div>
+ <h2>About RAJ MUSIC</h2>
+ <div class="about">
+  <p>RAJ MUSIC is a creative virtual music platform designed for music
+  lovers, singers, musicians and beginners.</p>
+  <p>Our goal is to make music exploration and creation accessible
+  through technology. We aim to bring different musical instruments
+  and creative tools together in one convenient platform.</p>
+ </div>
 </section>
 
 <section id="founder">
-  <h2>Founder of RAJ MUSIC</h2>
-  <div class="founder">
-    <h3 style="color:#54d6ff">PREM BEERAGADDI</h3>
-    <p><strong>Founder &amp; Creator of RAJ MUSIC</strong></p>
-    <p>
-      I am Prem Beeragaddi, the founder of RAJ MUSIC. My vision is to
-      create a platform where music lovers, singers and musicians can
-      explore their creativity and bring their musical ideas to life.
-    </p>
-    <p><strong>Vision:</strong> Making music creation accessible to everyone
-    through technology and creativity.</p>
-  </div>
+ <h2>Founder of RAJ MUSIC</h2>
+ <div class="panel about">
+  <h3 style="color:#52d9ff">PREM BEERAGADDI</h3>
+  <p><strong>Founder &amp; Creator of RAJ MUSIC</strong></p>
+  <p>I am Prem Beeragaddi, the founder of RAJ MUSIC. My vision is to
+  create a platform where music lovers, singers and musicians can
+  explore their creativity and bring their musical ideas to life.</p>
+  <p><strong>Vision:</strong> Making music creation accessible to everyone
+  through technology and creativity.</p>
+ </div>
 </section>
 
-<footer>
-  © 2026 RAJ MUSIC | Created for Music Lovers 🎶
-</footer>
+<footer>© 2026 RAJ MUSIC | Created for Music Lovers 🎶</footer>
 
 <script>
-let audioContext;
-let masterGain;
-let currentType = "piano";
-let activeSounds = new Set();
+/* AUDIO ENGINE */
+let audioContext = null;
+let masterGain = null;
+let selectedInstrument = "piano";
+let recordedTracks = [];
+let mediaRecorder = null;
+let micStream = null;
+let recordingChunks = [];
+let sequencerTimer = null;
+let currentStep = 0;
 
-function audioReady() {
-  if (!audioContext) {
-    audioContext = new (window.AudioContext || window.webkitAudioContext)();
-    masterGain = audioContext.createGain();
-    masterGain.gain.value = 0.65;
-    masterGain.connect(audioContext.destination);
-  }
-  if (audioContext.state === "suspended") audioContext.resume();
+function audioReady(){
+ if(!audioContext){
+  audioContext = new (window.AudioContext || window.webkitAudioContext)();
+  masterGain = audioContext.createGain();
+  masterGain.gain.value = 0.65;
+  masterGain.connect(audioContext.destination);
+ }
+ if(audioContext.state === "suspended") audioContext.resume();
 }
 
-function playNote(freq, type) {
-  audioReady();
+function note(freq, instrument, delay=0){
+ audioReady();
+ const now = audioContext.currentTime + delay;
+ const osc = audioContext.createOscillator();
+ const gain = audioContext.createGain();
+ const filter = audioContext.createBiquadFilter();
 
-  const osc = audioContext.createOscillator();
-  const gain = audioContext.createGain();
-  const filter = audioContext.createBiquadFilter();
+ const sounds = {
+  piano:["triangle",0.65,0.3,3200],
+  electric:["sine",0.9,0.35,2200],
+  guitar:["triangle",0.55,0.32,2400],
+  bass:["sawtooth",0.5,0.22,700],
+  violin:["sawtooth",1.2,0.2,1800],
+  flute:["sine",1.0,0.23,2500],
+  synth:["sawtooth",0.8,0.25,3000]
+ };
+ const s=sounds[instrument] || sounds.piano;
+ osc.type=s[0];
+ osc.frequency.setValueAtTime(freq,now);
+ filter.type="lowpass";
+ filter.frequency.value=s[3];
+ osc.connect(filter);
+ filter.connect(gain);
+ gain.connect(masterGain);
 
-  osc.frequency.value = freq;
+ gain.gain.setValueAtTime(0.0001,now);
+ gain.gain.exponentialRampToValueAtTime(s[2],now+0.025);
+ gain.gain.exponentialRampToValueAtTime(0.0001,now+s[1]);
 
-  const settings = {
-    piano: ["triangle", 0.8, 0.35],
-    electric: ["sine", 0.8, 0.4],
-    guitar: ["triangle", 0.25, 0.25],
-    bass: ["sawtooth", 0.5, 0.3],
-    violin: ["sawtooth", 1.8, 0.5],
-    flute: ["sine", 1.2, 0.3],
-    synth: ["sawtooth", 0.9, 0.4]
-  };
-
-  const s = settings[type] || settings.piano;
-  osc.type = s[0];
-
-  filter.type = "lowpass";
-  filter.frequency.value =
-    type === "bass" ? 650 :
-    type === "flute" ? 1800 : 3200;
-
-  osc.connect(filter);
-  filter.connect(gain);
-  gain.connect(masterGain);
-
-  const now = audioContext.currentTime;
-  const duration = s[1];
-
-  gain.gain.setValueAtTime(0.0001, now);
-  gain.gain.exponentialRampToValueAtTime(s[2], now + 0.025);
-  gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
-
-  osc.start(now);
-  osc.stop(now + duration + 0.05);
-
-  activeSounds.add(osc);
-  osc.onended = () => activeSounds.delete(osc);
+ osc.start(now);
+ osc.stop(now+s[1]+0.03);
 }
 
-function playDrum(name) {
-  audioReady();
+function drumSound(name,delay=0){
+ audioReady();
+ const now=audioContext.currentTime+delay;
+ const osc=audioContext.createOscillator();
+ const gain=audioContext.createGain();
 
-  const now = audioContext.currentTime;
-  const osc = audioContext.createOscillator();
-  const gain = audioContext.createGain();
+ if(name==="kick" || name==="tom"){
+  osc.type="sine";
+  osc.frequency.setValueAtTime(name==="kick"?145:210,now);
+  osc.frequency.exponentialRampToValueAtTime(42,now+0.22);
+  gain.gain.setValueAtTime(0.8,now);
+  gain.gain.exponentialRampToValueAtTime(0.001,now+0.35);
+  osc.connect(gain);gain.connect(masterGain);
+  osc.start(now);osc.stop(now+0.36);
+  return;
+ }
 
-  if (name === "kick" || name === "tom") {
-    osc.type = "sine";
-    osc.frequency.setValueAtTime(name === "kick" ? 150 : 220, now);
-    osc.frequency.exponentialRampToValueAtTime(45, now + 0.22);
-    gain.gain.setValueAtTime(0.9, now);
-    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
-    osc.connect(gain);
-    gain.connect(masterGain);
-    osc.start(now);
-    osc.stop(now + 0.36);
-    return;
-  }
+ const length=Math.floor(audioContext.sampleRate*0.25);
+ const buffer=audioContext.createBuffer(1,length,audioContext.sampleRate);
+ const data=buffer.getChannelData(0);
+ for(let i=0;i<length;i++) data[i]=Math.random()*2-1;
 
-  const length = audioContext.sampleRate * 0.25;
-  const buffer = audioContext.createBuffer(1, length, audioContext.sampleRate);
-  const data = buffer.getChannelData(0);
+ const source=audioContext.createBufferSource();
+ const filter=audioContext.createBiquadFilter();
+ source.buffer=buffer;
+ filter.type="highpass";
+ filter.frequency.value=name==="hat"?6500:900;
+ source.connect(filter);filter.connect(gain);gain.connect(masterGain);
 
-  for (let i = 0; i < length; i++) {
-    data[i] = Math.random() * 2 - 1;
-  }
-
-  const source = audioContext.createBufferSource();
-  const filter = audioContext.createBiquadFilter();
-
-  source.buffer = buffer;
-  filter.type = "highpass";
-  filter.frequency.value = name === "hat" || name === "open" ? 6000 : 1000;
-
-  source.connect(filter);
-  filter.connect(gain);
-  gain.connect(masterGain);
-
-  const duration = name === "open" ? 0.25 : 0.12;
-  gain.gain.setValueAtTime(name === "clap" ? 0.5 : 0.35, now);
-  gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
-  source.start(now);
-  source.stop(now + duration + 0.02);
+ const duration=name==="hat"?0.07:0.16;
+ gain.gain.setValueAtTime(name==="clap"?0.5:0.38,now);
+ gain.gain.exponentialRampToValueAtTime(0.001,now+duration);
+ source.start(now);source.stop(now+duration+0.02);
 }
 
-const notes = [
-  ["C4",261.63],["C#4",277.18],["D4",293.66],
-  ["D#4",311.13],["E4",329.63],["F4",349.23],
-  ["F#4",369.99],["G4",392],["G#4",415.30],
-  ["A4",440],["A#4",466.16],["B4",493.88],
-  ["C5",523.25],["C#5",554.37],["D5",587.33],
-  ["D#5",622.25],["E5",659.25],["F5",698.46],
-  ["F#5",739.99],["G5",783.99],["G#5",830.61],
-  ["A5",880],["A#5",932.33],["B5",987.77]
+/* INSTRUMENT SELECTION */
+document.querySelectorAll("[data-instrument]").forEach(btn=>{
+ btn.addEventListener("click",()=>{
+  selectedInstrument=btn.dataset.instrument;
+  document.querySelectorAll("[data-instrument]").forEach(b=>b.classList.remove("active"));
+  btn.classList.add("active");
+  document.getElementById("keyboardTitle").textContent=
+   btn.textContent+" – Virtual Keyboard";
+ });
+});
+
+/* TWO OCTAVE KEYBOARD */
+const notes=[
+ ["C4",261.63],["C#4",277.18],["D4",293.66],
+ ["D#4",311.13],["E4",329.63],["F4",349.23],
+ ["F#4",369.99],["G4",392],["G#4",415.30],
+ ["A4",440],["A#4",466.16],["B4",493.88],
+ ["C5",523.25],["C#5",554.37],["D5",587.33],
+ ["D#5",622.25],["E5",659.25],["F5",698.46],
+ ["F#5",739.99],["G5",783.99],["G#5",830.61],
+ ["A5",880],["A#5",932.33],["B5",987.77]
 ];
 
-const keyboardMap = {
-  a:0,w:1,s:2,e:3,d:4,f:5,t:6,g:7,
-  y:8,h:9,u:10,j:11,k:12,o:13,l:14,
-  p:15
+const keysArea=document.getElementById("pianoKeys");
+notes.forEach(([name,freq])=>{
+ const key=document.createElement("button");
+ key.className="key"+(name.includes("#")?" black":"");
+ key.textContent=name;
+ key.addEventListener("pointerdown",()=>note(freq,selectedInstrument));
+ keysArea.appendChild(key);
+});
+
+const keyMap={
+ a:0,w:1,s:2,e:3,d:4,f:5,t:6,g:7,
+ y:8,h:9,u:10,j:11,k:12,o:13,l:14,p:15
 };
+document.addEventListener("keydown",e=>{
+ if(e.repeat || e.target.tagName==="INPUT" || e.target.tagName==="SELECT") return;
+ const index=keyMap[e.key.toLowerCase()];
+ if(index!==undefined) note(notes[index][1],selectedInstrument);
+});
 
-function createKeys() {
-  const area = document.getElementById("keys");
-  area.innerHTML = "";
+/* GUITAR FRETBOARD */
+const guitarStrings=[
+ {name:"E2",freq:82.41},
+ {name:"A2",freq:110},
+ {name:"D3",freq:146.83},
+ {name:"G3",freq:196},
+ {name:"B3",freq:246.94},
+ {name:"E4",freq:329.63}
+];
+const guitarArea=document.getElementById("guitarStrings");
 
-  notes.forEach(([name, freq], index) => {
-    const key = document.createElement("div");
-    key.className = "key";
+guitarStrings.forEach(string=>{
+ const row=document.createElement("div");
+ row.className="string-row";
+ const label=document.createElement("span");
+ label.className="string-name";
+ label.textContent=string.name;
+ row.appendChild(label);
 
-    if (name.includes("#")) key.classList.add("black");
-
-    key.textContent = name;
-    key.addEventListener("pointerdown", () => {
-      playNote(freq, currentType);
-      key.classList.add("playing");
-      setTimeout(() => key.classList.remove("playing"), 150);
-    });
-
-    area.appendChild(key);
+ for(let fret=0;fret<=12;fret++){
+  const btn=document.createElement("button");
+  btn.className="fret";
+  btn.textContent=fret;
+  btn.addEventListener("click",()=>{
+   note(string.freq*Math.pow(2,fret/12),"guitar");
   });
+  row.appendChild(btn);
+ }
+ guitarArea.appendChild(row);
+});
+
+function strum(reverse){
+ guitarStrings.forEach((string,index)=>{
+  const i=reverse?5-index:index;
+  note(guitarStrings[i].freq*2,"guitar",index*0.045);
+ });
+}
+document.getElementById("strumDown").onclick=()=>strum(false);
+document.getElementById("strumUp").onclick=()=>strum(true);
+
+/* DRUM STEP SEQUENCER */
+const drumNames=["kick","snare","hat","tom"];
+let pattern=drumNames.map(()=>Array(16).fill(false));
+const sequencer=document.getElementById("sequencer");
+
+function drawSequencer(){
+ sequencer.innerHTML="";
+ drumNames.forEach((name,row)=>{
+  const title=document.createElement("p");
+  title.textContent=name.toUpperCase();
+  title.className="meter";
+  sequencer.appendChild(title);
+
+  const line=document.createElement("div");
+  line.className="steps";
+
+  for(let col=0;col<16;col++){
+   const btn=document.createElement("button");
+   btn.className="step"+(pattern[row][col]?" on":"");
+   btn.textContent=col+1;
+   btn.dataset.row=row;
+   btn.dataset.col=col;
+   btn.onclick=()=>{
+    pattern[row][col]=!pattern[row][col];
+    btn.classList.toggle("on",pattern[row][col]);
+   };
+   line.appendChild(btn);
+  }
+  sequencer.appendChild(line);
+ });
+}
+drawSequencer();
+
+function playStep(){
+ document.querySelectorAll(".step").forEach(b=>b.classList.remove("playing"));
+ drumNames.forEach((name,row)=>{
+  if(pattern[row][currentStep]) drumSound(name);
+ });
+ document.querySelectorAll('.step[data-col="'+currentStep+'"]').forEach(b=>b.classList.add("playing"));
+ currentStep=(currentStep+1)%16;
 }
 
-document.querySelectorAll(".instrument").forEach(button => {
-  button.addEventListener("click", () => {
-    currentType = button.dataset.type;
+function startBeat(){
+ stopBeat();
+ audioReady();
+ currentStep=0;
+ const bpm=Math.min(200,Math.max(50,Number(document.getElementById("bpm").value)||110));
+ playStep();
+ sequencerTimer=setInterval(playStep,60000/bpm/4);
+}
+function stopBeat(){
+ if(sequencerTimer) clearInterval(sequencerTimer);
+ sequencerTimer=null;
+ document.querySelectorAll(".step").forEach(b=>b.classList.remove("playing"));
+}
+document.getElementById("playBeat").onclick=startBeat;
+document.getElementById("stopBeat").onclick=stopBeat;
+document.getElementById("clearBeat").onclick=()=>{
+ stopBeat();pattern=drumNames.map(()=>Array(16).fill(false));drawSequencer();
+};
 
-    document.querySelectorAll(".instrument").forEach(b =>
-      b.classList.remove("active")
-    );
-    button.classList.add("active");
-
-    const isDrums = currentType === "drums";
-    document.getElementById("keyboardArea").hidden = isDrums;
-    document.getElementById("drumArea").hidden = !isDrums;
-
-    document.getElementById("selectedName").textContent =
-      button.textContent.trim() + " Studio";
-  });
-});
-
-document.querySelectorAll(".drum").forEach(button => {
-  button.addEventListener("click", () => playDrum(button.dataset.drum));
-});
-
-document.addEventListener("keydown", event => {
-  if (event.repeat || event.target.tagName === "INPUT") return;
-
-  const index = keyboardMap[event.key.toLowerCase()];
-  if (index !== undefined && currentType !== "drums") {
-    playNote(notes[index][1], currentType);
+function preset(kind){
+ stopBeat();
+ pattern=drumNames.map(()=>Array(16).fill(false));
+ for(let i=0;i<16;i++){
+  if(kind==="rock"){
+   pattern[0][i%4===0?i: i]=i%4===0;
+   pattern[1][i]=i%8===4;
+   pattern[2][i]=i%2===0;
+  }else if(kind==="hiphop"){
+   pattern[0][i]=[0,6,10].includes(i);
+   pattern[1][i]=[4,12].includes(i);
+   pattern[2][i]=i%2===0;
+  }else{
+   pattern[0][i]=[0,8].includes(i);
+   pattern[1][i]=[4,12].includes(i);
+   pattern[2][i]=i%2===0;
   }
-});
+ }
+ drawSequencer();
+}
+document.getElementById("presetRock").onclick=()=>preset("rock");
+document.getElementById("presetHipHop").onclick=()=>preset("hiphop");
+document.getElementById("presetPop").onclick=()=>preset("pop");
 
-document.getElementById("volume").addEventListener("input", event => {
-  audioReady();
-  masterGain.gain.value = Number(event.target.value) / 100;
-});
+/* MICROPHONE RECORDING */
+const statusText=document.getElementById("recordStatus");
+const tracksArea=document.getElementById("tracks");
 
-document.getElementById("stop").addEventListener("click", () => {
-  if (audioContext && masterGain) {
-    masterGain.gain.setTargetAtTime(0, audioContext.currentTime, 0.02);
-    setTimeout(() => {
-      masterGain.gain.value =
-        Number(document.getElementById("volume").value) / 100;
-    }, 120);
+document.getElementById("startRecord").onclick=async()=>{
+ try{
+  if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
+   throw new Error("Microphone recording is not supported in this browser.");
   }
-});
+  micStream=await navigator.mediaDevices.getUserMedia({audio:true});
+  recordingChunks=[];
+  const mime=MediaRecorder.isTypeSupported("audio/webm;codecs=opus")
+   ?"audio/webm;codecs=opus":"audio/webm";
+  mediaRecorder=new MediaRecorder(micStream,{mimeType:mime});
 
-createKeys();
+  mediaRecorder.ondataavailable=e=>{
+   if(e.data.size>0) recordingChunks.push(e.data);
+  };
+  mediaRecorder.onstop=()=>{
+   const blob=new Blob(recordingChunks,{type:mediaRecorder.mimeType});
+   const url=URL.createObjectURL(blob);
+   addTrack(blob,url);
+   micStream.getTracks().forEach(track=>track.stop());
+   micStream=null;
+   statusText.textContent="Recording saved as a new track.";
+  };
+  mediaRecorder.start();
+  document.getElementById("startRecord").disabled=true;
+  document.getElementById("stopRecord").disabled=false;
+  statusText.textContent="Recording... Speak or play your instrument.";
+ }catch(error){
+  statusText.textContent="Recording error: "+error.message;
+ }
+};
+
+document.getElementById("stopRecord").onclick=()=>{
+ if(mediaRecorder && mediaRecorder.state!=="inactive") mediaRecorder.stop();
+ document.getElementById("startRecord").disabled=false;
+ document.getElementById("stopRecord").disabled=true;
+};
+
+function addTrack(blob,url){
+ const id=Date.now()+Math.random();
+ const track={id,blob,url,name:"Track "+(recordedTracks.length+1)};
+ recordedTracks.push(track);
+
+ const box=document.createElement("div");
+ box.className="track";
+ box.innerHTML=
+  '<div class="track-top"><strong>'+track.name+'</strong>'+
+  '<button class="downloadTrack">Download track</button></div>'+
+  '<audio controls></audio>'+
+  '<div class="controls"><label>Track volume</label>'+
+  '<input type="range" class="trackVolume" min="0" max="100" value="100">'+
+  '<button class="deleteTrack">Delete</button></div>';
+
+ const audio=box.querySelector("audio");
+ audio.src=url;
+ audio.volume=1;
+
+ box.querySelector(".trackVolume").oninput=e=>{
+  audio.volume=Number(e.target.value)/100;
+ };
+ box.querySelector(".downloadTrack").onclick=()=>{
+  const a=document.createElement("a");
+  a.href=url;a.download=track.name+".webm";a.click();
+ };
+ box.querySelector(".deleteTrack").onclick=()=>{
+  audio.pause();
+  URL.revokeObjectURL(url);
+  recordedTracks=recordedTracks.filter(t=>t.id!==id);
+  box.remove();
+ };
+ tracksArea.appendChild(box);
+}
+
+/* MASTER VOLUME */
+document.getElementById("masterVolume").oninput=e=>{
+ audioReady();
+ masterGain.gain.value=Number(e.target.value)/100;
+};
+document.getElementById("stopSounds").onclick=()=>{
+ if(audioContext && masterGain){
+  masterGain.gain.setTargetAtTime(0,audioContext.currentTime,0.02);
+  setTimeout(()=>{
+   masterGain.gain.value=Number(document.getElementById("masterVolume").value)/100;
+  },150);
+ }
+};
+
+/* PROJECT SETTINGS SAVE AND LOAD */
+function projectData(){
+ return {
+  app:"RAJ MUSIC",
+  version:"3.0",
+  bpm:Number(document.getElementById("bpm").value),
+  pattern:pattern,
+  instrument:selectedInstrument,
+  masterVolume:Number(document.getElementById("masterVolume").value)
+ };
+}
+function applyProject(data){
+ if(!data || !Array.isArray(data.pattern) || data.pattern.length!==4){
+  throw new Error("Invalid RAJ MUSIC project file.");
+ }
+ stopBeat();
+ pattern=data.pattern.map(row=>Array.from({length:16},(_,i)=>!!row[i]));
+ selectedInstrument=data.instrument || "piano";
+ document.getElementById("bpm").value=data.bpm || 110;
+ document.getElementById("masterVolume").value=data.masterVolume ?? 65;
+ document.querySelectorAll("[data-instrument]").forEach(b=>{
+  b.classList.toggle("active",b.dataset.instrument===selectedInstrument);
+ });
+ drawSequencer();
+ if(audioContext && masterGain) masterGain.gain.value=Number(document.getElementById("masterVolume").value)/100;
+}
+document.getElementById("saveProject").onclick=()=>{
+ localStorage.setItem("rajMusicProject",JSON.stringify(projectData()));
+ document.getElementById("projectStatus").textContent="Project settings saved in this browser.";
+};
+document.getElementById("loadProject").onclick=()=>{
+ try{
+  const data=JSON.parse(localStorage.getItem("rajMusicProject"));
+  if(!data) throw new Error("No saved project was found.");
+  applyProject(data);
+  document.getElementById("projectStatus").textContent="Project settings loaded.";
+ }catch(error){
+  document.getElementById("projectStatus").textContent=error.message;
+ }
+};
+document.getElementById("downloadProject").onclick=()=>{
+ const blob=new Blob([JSON.stringify(projectData(),null,2)],{type:"application/json"});
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement("a");
+ a.href=url;a.download="RAJ-MUSIC-project.json";a.click();
+ URL.revokeObjectURL(url);
+};
+document.getElementById("projectFile").onchange=async e=>{
+ const file=e.target.files[0];
+ if(!file)return;
+ try{
+  const data=JSON.parse(await file.text());
+  applyProject(data);
+  document.getElementById("projectStatus").textContent="Project imported successfully.";
+ }catch(error){
+  document.getElementById("projectStatus").textContent="Could not load project: "+error.message;
+ }
+ e.target.value="";
+};
+document.getElementById("loadProject").addEventListener("contextmenu",e=>{
+ e.preventDefault();
+ document.getElementById("projectFile").click();
+});
 </script>
-
 </body>
 </html>
